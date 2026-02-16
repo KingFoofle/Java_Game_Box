@@ -113,12 +113,6 @@ public class HeMan extends Enemy {
 					case 1: // Summon Galaga
 						setStrafing(true);
 						
-						for (BaseMovingEntity bug : handler.getZeldaGameState().entitiesToTick) {
-							if (bug instanceof GalagaBug) {
-								handler.getZeldaGameState().toRemove2.add(bug);
-							}
-						}
-						
 						switch(Direction.values()[new Random().nextInt(Direction.values().length)]) {
 						case DOWN:
 							for (int i = BossBattleState.leftX+2; i < BossBattleState.rightX; i++) {
@@ -247,7 +241,7 @@ public class HeMan extends Enemy {
 				else {
 					// Dash
 					this.setInvulnerable(false);
-					speed = 4;
+					speed = 8;
 					switch(dashDir) {
 					case DOWN:
 						move(Direction.DOWN);
